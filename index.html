@@ -249,6 +249,19 @@
 
     // Beta signup: posts to Formspree with fetch; without JS the form still posts normally.
     const form = $("betaForm"), btn = $("submitBtn"), err = $("formError"), done = $("formDone");
+
+    // Where this visitor came from, sent with the signup. A shared link's ?ref=reddit (or utm_source) wins, because the
+    // Discord app and most chat apps strip the referrer, so Web Analytics files those visits as "direct". Read once at
+    // load, so it survives the visitor scrolling around first, and cleaned so a hand-edited URL can't put junk in a row.
+    const clean = s => (s || "").toLowerCase().replace(/[^a-z0-9._-]/g, "").slice(0, 40);
+    const params = new URLSearchParams(location.search);
+    const ref = clean(params.get("ref") || params.get("utm_source"));
+    let referrer = "";
+    try {
+      const host = document.referrer ? new URL(document.referrer).hostname : "";
+      referrer = host && host !== location.hostname ? clean(host.replace(/^www\./, "")) : "";
+    } catch (_) {}
+
     form.addEventListener("submit", async e => {
       e.preventDefault();
       btn.disabled = true;
@@ -273,6 +286,8 @@
             regions: regions.list,
             region_picks: regions.count,
             source: "nades.gg beta landing",
+            ref: ref || "none",
+            referrer: referrer || "none (direct or app)",
             // fetch sends only what's listed here, so the honeypot has to be forwarded or Formspree never sees it.
             _gotcha: form._gotcha.value
           })
