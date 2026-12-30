@@ -122,7 +122,12 @@
     footer a { color: #fff; letter-spacing: .18em; }
     footer a:hover { color: #201e1d; }
     footer .guides { display: flex; flex-wrap: wrap; gap: 8px 24px; }
-    .pop { display: inline-block; animation: letterPop 2.6s infinite; }
+    /* Footer heartbeat, 40 per minute: the line thumps twice and flushes red while the monitor trace runs beside it. */
+    .status { --beat: 1.5s; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+    .status-text { transform-origin: left center; margin-right: 1.08em; animation: thump var(--beat) ease-out infinite, blood var(--beat) ease-out infinite; }
+    .monitor { flex: none; width: 190px; height: 30px; margin: -4px 0; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+    .monitor .rail { stroke: #fff; stroke-width: 1.5; opacity: .45; }
+    .monitor .live { stroke: #b00012; stroke-width: 3; stroke-dasharray: 45 200; filter: drop-shadow(0 0 10px #b00012); animation: trace var(--beat) linear calc(var(--beat) * -.15) infinite; }
     .smoke { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
     .flash { position: fixed; inset: 0; background: radial-gradient(ellipse 85% 95% at 34% 52%, #fff 0%, #fff 38%, rgba(255,255,255,.9) 62%, rgba(255,255,255,.62) 84%, rgba(255,255,255,.42) 100%); opacity: 0; pointer-events: none; z-index: 50; animation: detonate 1500ms 1900ms cubic-bezier(.2,.7,.2,1) forwards; }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -143,7 +148,9 @@
     @keyframes flashRecover { 0% { filter: brightness(2.1) contrast(.45) saturate(.25); } 35% { filter: brightness(1.4) contrast(.7) saturate(.6); } 100% { filter: none; } }
     @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
     @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .62; transform: scale(1.03); } }
-    @keyframes letterPop { 0%, 62%, 100% { transform: translateY(0) scale(1); } 10% { transform: translateY(-2px) scale(1.35); } 26% { transform: translateY(0) scale(1); } }
+    @keyframes thump { 0%, 24%, 58%, 100% { transform: scale(1); } 12% { transform: scale(1.048); } 36% { transform: scale(1.027); } }
+    @keyframes blood { 0%, 75%, 100% { color: #fff; text-shadow: 0 0 0 transparent; } 12%, 36% { color: #b00012; text-shadow: 0 0 10px #b00012; } 24% { color: #db8c94; } }
+    @keyframes trace { from { stroke-dashoffset: 45; } to { stroke-dashoffset: -110; } }
 
     @media (max-width: 520px) {
       /* Three region chips overflow a phone-width column: 2, 2, then Africa centered. */
@@ -153,7 +160,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .stage, .copy, .kicker, .pop, .flash { animation: none; }
+      .stage, .copy, .kicker, .status-text, .monitor .live, .flash { animation: none; }
       .hype { transition: none; }
       .logo { animation: none; opacity: 1; }
       .bang { animation: none; opacity: 0; }
@@ -215,7 +222,10 @@
       </main>
 
       <footer>
-        <span>Status — <span aria-hidden="true" id="status"></span><span class="sr-only">NEARING CLOSED BETA</span></span>
+        <span class="status">
+          <span class="status-text">Status — Closed beta starts 1/1/2027</span>
+          <svg class="monitor" viewBox="0 0 190 30" aria-hidden="true"><path class="rail" d="M0 15H42l7-5 7 5h10l5 5 8-19 9 27 7-13h14l11-7 11 7h59"/><path class="live" pathLength="100" d="M0 15H42l7-5 7 5h10l5 5 8-19 9 27 7-13h14l11-7 11 7h59"/></svg>
+        </span>
         <nav class="guides" aria-label="Guides">
           <a href="mailto:contact@nades.gg">contact@nades.gg</a>
         </nav>
@@ -230,22 +240,6 @@
   (() => {
     const $ = id => document.getElementById(id);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    // Footer "NEARING CLOSED BETA" letters bounce in sequence; built here so the markup stays readable.
-    const status = $("status");
-    let delay = 0;
-    for (const ch of "NEARING CLOSED BETA") {
-      const s = document.createElement("span");
-      if (ch === " ") {
-        s.style.cssText = "display:inline-block;width:.3em";
-      } else {
-        s.className = "pop";
-        s.textContent = ch;
-        s.style.animationDelay = delay + "ms";
-      }
-      status.appendChild(s);
-      delay += 80;
-    }
 
     // Beta signup: posts to Formspree with fetch; without JS the form still posts normally.
     const form = $("betaForm"), btn = $("submitBtn"), err = $("formError"), done = $("formDone");
