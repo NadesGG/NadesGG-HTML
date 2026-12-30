@@ -125,16 +125,17 @@
     .notice.ok { background: #fff; font-size: 15px; }
     .notice.err { background: #201e1d; color: #f8f4f4; }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    footer { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: baseline; justify-content: space-between; padding: 16px 28px; font-size: 15px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #fff; }
+    footer { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; background: #201e1d; padding: 16px 28px; font-size: 15px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #fff; }
     footer a { color: #fff; letter-spacing: .18em; }
-    footer a:hover { color: #201e1d; }
+    footer a:hover { color: #f8771c; }
+    footer :focus-visible { outline-color: #fff; }
     footer .guides { display: flex; flex-wrap: wrap; gap: 8px 24px; }
     /* Footer heartbeat, 40 per minute: the line thumps twice and flushes red while the monitor trace runs beside it. */
     .status { --beat: 1.5s; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
-    .status-text { transform-origin: left center; margin-right: 1.08em; animation: thump var(--beat) ease-out infinite, blood var(--beat) ease-out infinite; }
+    .status-text { transform-origin: left center; margin-right: .36em; animation: thump var(--beat) ease-out infinite, blood var(--beat) ease-out infinite; }
     .monitor { flex: none; width: 190px; height: 30px; margin: -4px 0; fill: none; stroke-linejoin: round; stroke-linecap: round; }
     .monitor .rail { stroke: #fff; stroke-width: 1.5; opacity: .45; }
-    .monitor .live { stroke: #b00012; stroke-width: 3; stroke-dasharray: 45 200; filter: drop-shadow(0 0 10px #b00012); animation: trace var(--beat) linear calc(var(--beat) * -.15) infinite; }
+    .monitor .live { stroke: #ee383a; stroke-width: 3; stroke-dasharray: 45 200; animation: trace var(--beat) linear calc(var(--beat) * -.15) infinite; }
     .smoke { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
     .flash { position: fixed; inset: 0; background: radial-gradient(ellipse 85% 95% at 34% 52%, #fff 0%, #fff 38%, rgba(255,255,255,.9) 62%, rgba(255,255,255,.62) 84%, rgba(255,255,255,.42) 100%); opacity: 0; pointer-events: none; z-index: 50; animation: detonate 1500ms 1900ms cubic-bezier(.2,.7,.2,1) forwards; }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -155,8 +156,8 @@
     @keyframes flashRecover { 0% { filter: brightness(2.1) contrast(.45) saturate(.25); } 35% { filter: brightness(1.4) contrast(.7) saturate(.6); } 100% { filter: none; } }
     @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
     @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .62; transform: scale(1.03); } }
-    @keyframes thump { 0%, 24%, 58%, 100% { transform: scale(1); } 12% { transform: scale(1.048); } 36% { transform: scale(1.027); } }
-    @keyframes blood { 0%, 75%, 100% { color: #fff; text-shadow: 0 0 0 transparent; } 12%, 36% { color: #b00012; text-shadow: 0 0 10px #b00012; } 24% { color: #db8c94; } }
+    @keyframes thump { 0%, 24%, 58%, 100% { transform: scale(1); } 12% { transform: scale(1.016); } 36% { transform: scale(1.009); } }
+    @keyframes blood { 0%, 75%, 100% { color: #fff; } 12%, 36% { color: #ee383a; } 24% { color: #f7a5a6; } }
     @keyframes trace { from { stroke-dashoffset: 45; } to { stroke-dashoffset: -110; } }
 
     @media (max-width: 520px) { .chips label { width: 92px; } }
